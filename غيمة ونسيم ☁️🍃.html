@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>غيمة ونسيم ☁️🍃</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --c:#e7739f; --cd:#c24d7e; --cs:#fde3ee; --c2:#f7b6cf;
+  --ink:#3d3446; --muted:#8a8196;
+  --card:rgba(255,255,255,.66); --line:rgba(120,100,140,.16);
+  --shadow:0 18px 50px rgba(70,40,90,.12);
+  --gold:#fbf1dc;
+}
+body[data-who="n"]{
+  --c:#4aaed0; --cd:#2b86a6; --cs:#dff3f9; --c2:#9fdcee;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo',system-ui,sans-serif;color:var(--ink);min-height:100vh;line-height:1.7;
+  overflow-x:hidden;position:relative;
+  padding:env(safe-area-inset-top,0) 14px env(safe-area-inset-bottom,0);
+  background:#fbf6fa;
+}
+
+/* ===== خلفية متدرجة متحركة ===== */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:
+    radial-gradient(60% 50% at 15% 10%, var(--c2) 0%, transparent 70%),
+    radial-gradient(55% 45% at 90% 20%, #f9e3ef 0%, transparent 70%),
+    radial-gradient(70% 60% at 50% 100%, #f4eefc 0%, transparent 70%),
+    linear-gradient(170deg,#fdf7fb,#f3f1fb);
+  transition:background 1s ease;
+}
+body[data-who="n"] .bg{
+  background:
+    radial-gradient(60% 50% at 85% 10%, var(--c2) 0%, transparent 70%),
+    radial-gradient(55% 45% at 10% 25%, #d9f1fa 0%, transparent 70%),
+    radial-gradient(70% 60% at 50% 100%, #e9f6fb 0%, transparent 70%),
+    linear-gradient(170deg,#f5fbfe,#eef6fb);
+}
+.orb{position:absolute;border-radius:50%;filter:blur(50px);opacity:.45;animation:drift 22s ease-in-out infinite alternate}
+.orb.o1{width:340px;height:340px;background:var(--c2);top:-80px;right:-60px}
+.orb.o2{width:280px;height:280px;background:#f9d7e8;bottom:-60px;left:-40px;animation-duration:28s}
+.orb.o3{width:200px;height:200px;background:#cfeef8;top:40%;left:45%;animation-duration:19s}
+@keyframes drift{
+  from{transform:translate(0,0) scale(1)}
+  to{transform:translate(40px,-30px) scale(1.12)}
+}
+.float{position:absolute;bottom:-50px;opacity:.5;animation:rise linear infinite;user-select:none}
+@keyframes rise{
+  0%{transform:translateY(0) rotate(0);opacity:0}
+  10%{opacity:.6}
+  90%{opacity:.5}
+  100%{transform:translateY(-115vh) rotate(35deg);opacity:0}
+}
+.twinkle{position:absolute;color:var(--c);opacity:.7;animation:tw 3s ease-in-out infinite;font-size:14px}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:.9;transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:24px 0 44px}
+header{text-align:center;margin-bottom:12px}
+h1{font-family:'Amiri',serif;font-size:2.2rem;font-weight:700}
+.sub{color:var(--muted);font-size:.95rem}
+
+/* ===== تنقل الأيام ===== */
+.date{display:flex;justify-content:center;align-items:center;gap:14px;margin:16px 0 18px}
+.date button{
+  width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  color:var(--ink);cursor:pointer;font-size:1.15rem;box-shadow:var(--shadow);transition:transform .2s;
+}
+.date button:hover{transform:scale(1.08)}
+#dayLabel{font-weight:600;min-width:220px;text-align:center}
+#todayTag{display:inline-block;font-size:.75rem;background:var(--gold);padding:1px 10px;border-radius:20px;margin-left:6px;color:#8a6a2a}
+
+/* ===== السويتش ===== */
+.switch{
+  position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(320px,92%);margin:0 auto 22px;
+  background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:var(--shadow);
+}
+.switch .thumb{
+  position:absolute;top:5px;bottom:5px;right:5px;width:calc(50% - 5px);
+  border-radius:999px;background:linear-gradient(90deg,var(--c),var(--c2));
+  box-shadow:0 6px 18px rgba(0,0,0,.12);transition:transform .5s cubic-bezier(.3,.8,.3,1),background .6s;
+}
+body[data-who="n"] .switch .thumb{transform:translateX(-100%)}
+.switch button{
+  position:relative;z-index:1;border:0;background:none;padding:10px 0;font:inherit;font-weight:700;
+  color:var(--ink);cursor:pointer;font-size:1rem;transition:color .4s;
+}
+.switch button.act{color:#fff}
+
+/* ===== البطاقة الشخصية ===== */
+.stage{position:relative;perspective:1200px}
+.panel{
+  background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--line);border-radius:30px;padding:24px 20px;box-shadow:var(--shadow);
+  animation:slideInR .6s cubic-bezier(.2,.8,.2,1) both;
+}
+.panel.from-left{animation-name:slideInL}
+@keyframes slideInR{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes slideInL{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+
+.ph{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.ring{position:relative;width:86px;height:86px;flex:none}
+.ring svg{transform:rotate(-90deg);width:100%;height:100%}
+.ring circle{fill:none;stroke-width:8;stroke-linecap:round}
+.ring .bg2{stroke:var(--cs)}
+.ring .fg{stroke:var(--c);transition:stroke-dashoffset .6s cubic-bezier(.3,.7,.3,1)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:1rem;color:var(--cd)}
+.ph h2{font-family:'Amiri',serif;font-size:1.6rem;color:var(--cd)}
+.ph p{font-size:.88rem;color:var(--muted)}
+
+.habit{
+  width:100%;display:flex;align-items:center;gap:12px;padding:12px 15px;margin:9px 0;
+  border-radius:18px;border:1.5px solid var(--line);background:rgba(255,255,255,.55);
+  font:inherit;font-size:1.02rem;color:var(--ink);cursor:pointer;text-align:right;
+  transition:background .25s,border-color .25s,transform .15s;
+}
+.habit:hover{transform:translateX(-3px)}
+.habit:active{transform:scale(.98)}
+.habit .ic{font-size:1.25rem;width:30px;text-align:center}
+.habit .lb{flex:1}
+.habit .ck{
+  width:27px;height:27px;border-radius:50%;border:2px solid var(--c);
+  display:grid;place-items:center;color:#fff;font-size:.9rem;flex:none;transition:.25s;
+}
+.habit.on{background:var(--cs);border-color:var(--c)}
+.habit.on .ck{background:var(--c)}
+.habit.on .lb{opacity:.6;text-decoration:line-through;text-decoration-color:var(--c)}
+.done{text-align:center;margin-top:12px;font-family:'Amiri',serif;font-size:1.15rem;color:var(--cd);min-height:1.6em}
+
+/* ===== البطاقات السفلية ===== */
+.card{
+  background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--line);border-radius:28px;padding:22px 20px;margin-top:18px;box-shadow:var(--shadow);
+}
+.card h3{font-family:'Amiri',serif;font-size:1.35rem;text-align:center;margin-bottom:12px}
+.lucky{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:640px){.lucky{grid-template-columns:1fr}}
+.tile{background:linear-gradient(180deg,#fff,var(--gold));border-radius:20px;padding:16px 14px;text-align:center;border:1px solid var(--line);min-height:150px;display:flex;flex-direction:column;justify-content:center}
+.tile small{color:#9a7a3a;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.tile p{font-family:'Amiri',serif;font-size:1.12rem;line-height:1.9}
+.tile.a{background:linear-gradient(180deg,#fff,#eaf5fb)}
+.tile.a small{color:#2b86a6}
+.tile.q{background:linear-gradient(180deg,#fff,#fdeaf2)}
+.tile.q small{color:#c24d7e}
+.btn{
+  display:block;margin:14px auto 0;border:0;border-radius:24px;padding:10px 24px;font:inherit;
+  color:#fff;background:linear-gradient(90deg,var(--c),var(--cd));cursor:pointer;box-shadow:var(--shadow);transition:transform .2s;
+}
+.btn:hover{transform:scale(1.04)}
+
+.write{display:flex;gap:8px}
+.write input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:18px;padding:11px 15px;font:inherit;background:rgba(255,255,255,.85);color:var(--ink);outline:none}
+.write input:focus{border-color:var(--c)}
+.write button{border:0;border-radius:18px;padding:0 20px;font:inherit;color:#fff;background:var(--c);cursor:pointer}
+#words{margin-top:14px;display:grid;gap:8px}
+.word{padding:11px 15px;border-radius:18px;animation:slideInR .4s ease both}
+.word.g{background:#fde3ee}
+.word.n{background:#dff3f9}
+.word b{display:block;font-size:.78rem;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);font-size:.9rem;padding:8px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:24px}
+/* ===== طبقة التصميم المحسّنة ===== */
+body{letter-spacing:.1px}
+h1{
+  background:linear-gradient(100deg,#c24d7e 0%,#e7739f 35%,#4aaed0 70%,#2b86a6 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  font-size:2.5rem;letter-spacing:.5px;filter:drop-shadow(0 2px 10px rgba(194,77,126,.18));
+}
+.sub{font-size:1rem;color:#7d7389;margin-top:-2px}
+header{margin-bottom:18px}
+
+/* أزرار التنقل */
+.date button{
+  width:44px;height:44px;background:rgba(255,255,255,.75);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 8px 22px rgba(70,40,90,.10),inset 0 1px 0 #fff;
+}
+.date button:hover{background:#fff}
+#dayLabel{font-family:'Amiri',serif;font-size:1.22rem;color:var(--cd);min-width:240px}
+#todayTag{background:linear-gradient(90deg,#fbe3a6,#f9d27a);color:#7a5414;font-family:'Cairo',sans-serif;font-weight:700;box-shadow:0 4px 12px rgba(249,210,122,.45)}
+
+/* السويتش */
+.switch{
+  width:min(340px,94%);padding:6px;
+  background:rgba(255,255,255,.7);
+  box-shadow:0 14px 40px rgba(70,40,90,.12),inset 0 1px 0 #fff;
+}
+.switch button{font-size:1.05rem;letter-spacing:.3px}
+.switch .thumb{box-shadow:0 8px 22px color-mix(in srgb,var(--c) 45%,transparent)}
+
+/* البطاقة الشخصية */
+.panel{
+  border-radius:36px;padding:28px 24px 26px;
+  background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,.55));
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 30px 60px -20px color-mix(in srgb,var(--c) 30%,transparent),0 2px 0 rgba(255,255,255,.8) inset;
+  position:relative;overflow:hidden;
+}
+.panel::before{
+  content:"";position:absolute;inset:-40% -20% auto auto;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 22%,transparent),transparent);
+  pointer-events:none;
+}
+.ph{gap:18px;margin-bottom:18px;position:relative}
+.ring{width:96px;height:96px;filter:drop-shadow(0 6px 14px color-mix(in srgb,var(--c) 35%,transparent))}
+.ring circle{stroke-width:9}
+.ring b{font-size:1.1rem;font-weight:800;font-family:'Cairo',sans-serif}
+.ph h2{font-size:1.75rem;line-height:1.3}
+.ph p{font-size:.95rem;font-weight:600;color:var(--cd);opacity:.8;margin-top:2px}
+
+.habit{
+  padding:14px 16px;margin:10px 0;border-radius:20px;
+  background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 4px 14px rgba(70,40,90,.05);font-size:1.05rem;font-weight:600;
+}
+.habit:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(70,40,90,.10)}
+.habit .ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--cs);font-size:1.2rem;flex:none}
+.habit .ck{width:28px;height:28px;border-width:2px;background:#fff}
+.habit.on{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 22%,#fff),#fff);border-color:transparent;box-shadow:0 8px 22px color-mix(in srgb,var(--c) 22%,transparent)}
+.habit.on .ck{background:linear-gradient(135deg,var(--c),var(--cd));border-color:transparent;color:#fff;box-shadow:0 4px 10px color-mix(in srgb,var(--c) 45%,transparent)}
+.habit.on .lb{opacity:.75}
+.done{font-size:1.25rem;margin-top:16px;padding:10px;border-radius:16px;background:color-mix(in srgb,var(--c) 10%,transparent)}
+
+/* البطاقات السفلية */
+.card{
+  border-radius:32px;padding:26px 22px;margin-top:22px;
+  background:linear-gradient(170deg,rgba(255,255,255,.8),rgba(255,255,255,.55));
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 20px 50px -18px rgba(70,40,90,.16),0 2px 0 rgba(255,255,255,.8) inset;
+}
+.card h3{font-size:1.5rem;position:relative;display:inline-block;width:100%}
+.card h3::after{content:"";display:block;width:44px;height:3px;border-radius:3px;margin:8px auto 0;background:linear-gradient(90deg,#e7739f,#4aaed0)}
+
+.tile{
+  position:relative;border-radius:24px;padding:22px 16px 18px;min-height:168px;
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 10px 24px rgba(70,40,90,.07),inset 0 1px 0 #fff;
+  overflow:hidden;transition:transform .3s;
+}
+.tile:hover{transform:translateY(-3px)}
+.tile::before{
+  content:"❝";position:absolute;top:-6px;right:12px;font-size:3.2rem;line-height:1;opacity:.12;font-family:'Amiri',serif;
+}
+.tile small{
+  display:inline-block;align-self:center;padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.8);
+  font-size:.78rem;font-weight:800;margin-bottom:10px;box-shadow:0 2px 6px rgba(0,0,0,.04);
+}
+.tile p{font-size:1.18rem;line-height:2;color:var(--ink)}
+.tile{background:linear-gradient(180deg,#fffdf7,#fbf1dc)}
+.tile small{color:#9a7a3a}
+.tile.a{background:linear-gradient(180deg,#fbfeff,#e3f4fa)}
+.tile.a small{color:#2b86a6}
+.tile.q{background:linear-gradient(180deg,#fffafc,#fbe3ee)}
+.tile.q small{color:#c24d7e}
+
+.btn{
+  padding:12px 30px;font-size:1.02rem;font-weight:700;border-radius:999px;margin-top:18px;
+  background:linear-gradient(100deg,#e7739f,#c24d7e 50%,#4aaed0);
+  background-size:200% 100%;transition:background-position .6s,transform .2s,box-shadow .3s;
+  box-shadow:0 12px 26px -8px rgba(194,77,126,.55);
+}
+.btn:hover{background-position:100% 0;box-shadow:0 16px 30px -8px rgba(194,77,126,.6)}
+body[data-who="n"] .btn{box-shadow:0 12px 26px -8px rgba(43,134,166,.5)}
+
+.write{gap:10px}
+.write input{
+  padding:14px 18px;border-radius:999px;background:rgba(255,255,255,.9);
+  border:1.5px solid rgba(120,100,140,.12);box-shadow:inset 0 2px 6px rgba(70,40,90,.04);
+  font-size:1rem;
+}
+.write input::placeholder{color:#a79fb0}
+.write input:focus{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent)}
+.write button{
+  padding:0 26px;border-radius:999px;font-weight:700;font-size:1rem;
+  background:linear-gradient(135deg,var(--c),var(--cd));
+  box-shadow:0 10px 20px -8px color-mix(in srgb,var(--c) 70%,transparent);
+}
+#words{gap:10px}
+.word{border-radius:22px;padding:14px 18px;box-shadow:0 6px 16px rgba(70,40,90,.05);border:1px solid rgba(255,255,255,.9)}
+.word.g{background:linear-gradient(135deg,#fff,#fde3ee)}
+.word.n{background:linear-gradient(135deg,#fff,#dff3f9)}
+.word b{font-size:.8rem;font-weight:800;margin-bottom:2px}
+.word.g b{color:#c24d7e}.word.n b{color:#2b86a6}
+.word span{font-size:1.05rem}
+.empty{font-family:'Amiri',serif;font-size:1.05rem}
+
+footer{font-family:'Amiri',serif;font-size:1rem;margin-top:30px;color:#9d93a7}
+</style>
+</head>
+<body data-who="g">
+<div class="bg" aria-hidden="true">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div id="floats"></div>
+  <div id="twinkles"></div>
+</div>
+
+<main>
+  <header>
+    <h1>غيمة ونسيم</h1>
+    <div class="sub">عاداتنا الصغيرة… تصنع أياماً جميلة ☁️🍃</div>
+  </header>
+
+  <div class="date">
+    <button id="next" aria-label="اليوم التالي">‹</button>
+    <div id="dayLabel"></div>
+    <button id="prev" aria-label="اليوم السابق">›</button>
+  </div>
+
+  <div class="switch" role="tablist">
+    <span class="thumb"></span>
+    <button role="tab" class="act" data-who="g" id="tabG">☁️ غيمة</button>
+    <button role="tab" data-who="n" id="tabN">🍃 نسيم</button>
+  </div>
+
+  <div class="stage">
+    <section class="panel" id="panel">
+      <div class="ph">
+        <div class="ring">
+          <svg viewBox="0 0 88 88"><circle class="bg2" cx="44" cy="44" r="36"/><circle class="fg" id="ring" cx="44" cy="44" r="36" stroke-dasharray="226.2" stroke-dashoffset="226.2"/></svg>
+          <b id="pct">0%</b>
+        </div>
+        <div>
+          <h2 id="pname">إلى غيمة ☁️🩷</h2>
+          <p id="cnt"></p>
+        </div>
+      </div>
+      <div id="list"></div>
+      <div class="done" id="done"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h3>✨ لطائف اليوم</h3>
+    <div class="lucky">
+      <div class="tile"><small>ذِكر</small><p id="qDhikr"></p></div>
+      <div class="tile a"><small>آية</small><p id="qAya"></p></div>
+      <div class="tile q"><small>دعاء</small><p id="qDua"></p></div>
+    </div>
+    <button class="btn" id="shuffle">لطيفة جديدة 🤍</button>
+  </section>
+
+  <section class="card">
+    <h3>💌 كلمة اليوم</h3>
+    <div class="write">
+      <input id="wordIn" maxlength="300" placeholder="اكتب كلمة لطيفة لليوم…">
+      <button id="wordBtn">إرسال</button>
+    </div>
+    <div id="words"></div>
+  </section>
+
+  <footer id="status">🤍</footer>
+</main>
+
+<!-- Firebase (Firestore) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+/* =========================================================
+   الصق إعدادات Firebase هنا
+   ========================================================= */
+const firebaseConfig = {
+  apiKey: "AIzaSyBVnQDjUvi7Z3A-ttOk_Zy39qadPB31PL0",
+  authDomain: "over-little-world.firebaseapp.com",
+  projectId: "over-little-world",
+  storageBucket: "over-little-world.firebasestorage.app",
+  messagingSenderId: "408353967546",
+  appId: "1:408353967546:web:e2d0390a91215ff55a2183",
+  measurementId: "G-2FR02RSH9N"
+};
+
+/* ---------- العادات (بدون الصلاة) ---------- */
+const HABITS=[
+  {k:"wake",ic:"🌅",t:"الاستيقاظ وذِكر الله"},
+  {k:"bf",ic:"🍳",t:"الفطور"},
+  {k:"mood",ic:"😊",t:"المزاج الجيد"},
+  {k:"rest",ic:"🛌",t:"الراحة"},
+  {k:"study",ic:"📚",t:"الدراسة"},
+  {k:"dinner",ic:"🍽️",t:"العشاء"}
+];
+const NAMES={g:"إلى غيمة ☁️🩷",n:"إلى نسيم 🍃🩵"};
+const DONE_MSG={g:"ما شاء الله، يوم مبارك لكِ 🌷",n:"ما شاء الله، يوم مبارك لك 🌷"};
+
+const DHIKR=["سبحان الله وبحمده، سبحان الله العظيم","لا حول ولا قوة إلا بالله","أستغفر الله وأتوب إليه","حسبي الله لا إله إلا هو، عليه توكلت وهو رب العرش العظيم","اللهم صلِّ وسلِّم على نبينا محمد ﷺ","الحمد لله حمدًا كثيرًا طيبًا مباركًا فيه","سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر","يا حيّ يا قيّوم برحمتك أستغيث","لا إله إلا أنت سبحانك إني كنت من الظالمين","الحمد لله الذي بنعمته تتم الصالحات","ما شاء الله لا قوة إلا بالله","لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير","اللهم إني أسألك العفو والعافية","رضيتُ بالله ربًّا، وبالإسلام دينًا، وبمحمدٍ ﷺ نبيًّا","بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء"];
+
+const AYAT=[
+  "﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾ [الروم: 21]",
+  "﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾ [الرعد: 28]",
+  "﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾ [الشرح: 5-6]",
+  "﴿وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ﴾ [الضحى: 5]",
+  "﴿مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ﴾ [الضحى: 3]",
+  "﴿لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا﴾ [التوبة: 40]",
+  "﴿وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ﴾ [الحديد: 4]",
+  "﴿فَاذْكُرُونِي أَذْكُرْكُمْ﴾ [البقرة: 152]",
+  "﴿رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ﴾ [الفرقان: 74]",
+  "﴿وَرَحْمَتِي وَسِعَتْ كُلَّ شَيْءٍ﴾ [الأعراف: 156]",
+  "﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾ [طه: 114]",
+  "﴿إِنَّ اللَّهَ مَعَ الصَّابِرِينَ﴾ [البقرة: 153]",
+  "﴿وَاصْبِرْ فَإِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ﴾ [هود: 115]",
+  "﴿وَعَسَىٰ أَن تَكْرَهُوا شَيْئًا وَهُوَ خَيْرٌ لَّكُمْ﴾ [البقرة: 216]",
+  "﴿سَيَجْعَلُ اللَّهُ بَعْدَ عُسْرٍ يُسْرًا﴾ [الطلاق: 7]",
+  "﴿حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ﴾ [آل عمران: 173]"
+];
+
+const DUA=["اللهم اجعل بيننا مودةً ورحمة، واجمع بيننا على خير","اللهم احفظها لي واحفظني لها، واجمعنا في الدنيا والجنة","اللهم بارك لنا في أيامنا وقلوبنا وأحوالنا","اللهم ألِّف بين قلوبنا وأصلح ذات بيننا","اللهم اجعلنا قرّة عينٍ لبعضنا","اللهم ارزقنا حبًّا في طاعتك وقربًا منك","اللهم اشرح صدورنا ويسّر أمورنا","اللهم اجعل هذا اليوم خيرًا لنا من الذي قبله","اللهم أسعِد قلبها وقلبي، وأدِم بيننا الودّ والسكينة","اللهم لا تفرّق بيننا إلا على خير","ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار","اللهم اجعل أيامنا القادمة أجمل، وسخّر لنا أسباب الخير","اللهم ارزقنا الرضا والطمأنينة، وبارك لنا في أرزاقنا وعلمنا","اللهم احفظنا بحفظك وأحطنا بعنايتك أينما كنا","اللهم اجمعنا على خير في الدنيا، وفي جنات النعيم"];
+
+/* ---------- أدوات ---------- */
+const $=id=>document.getElementById(id);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const fmt=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const todayKey=fmt(new Date());
+let cur=new Date(), day=fmt(cur), who="g";
+
+/* ---------- Firebase (مع احتياطي محلي) ---------- */
+const configured=!firebaseConfig.apiKey.startsWith("PASTE");
+let fs=null;
+if(configured && window.firebase){
+  firebase.initializeApp(firebaseConfig);
+  fs=firebase.firestore();
+}
+const LOCAL_KEY="ghayma-naseem-local";
+let local={days:{},words:[]};
+try{local=JSON.parse(localStorage.getItem(LOCAL_KEY))||local}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem(LOCAL_KEY,JSON.stringify(local))}catch(e){}};
+
+let today={g:{},n:{}};
+let words=[];
+let unsubs=[];
+const setStatus=m=>$("status").textContent=m;
+
+function subscribe(){
+  unsubs.forEach(f=>f()); unsubs=[];
+  if(fs){
+    unsubs.push(fs.collection("days").doc(day).onSnapshot(s=>{
+      const d=s.data()||{};
+      today={g:d.g||{}, n:d.n||{}};
+      setStatus("☁️🍃 متزامن بين جهازيكما");
+      renderAll();
+    },()=>setStatus("تعذّر الاتصال بقاعدة البيانات")));
+    unsubs.push(fs.collection("words").where("day","==",day).onSnapshot(s=>{
+      words=s.docs.map(d=>d.data()).sort((a,b)=>a.ts-b.ts);
+      renderAll();
+    },()=>{}));
+  }else{
+    local.days[day]=local.days[day]||{g:{},n:{}};
+    today=local.days[day];
+    words=local.words.filter(w=>w.day===day).sort((a,b)=>a.ts-b.ts);
+    setStatus("الحفظ على هذا الجهاز فقط — راجع إعدادات Firebase");
+    renderAll();
+  }
+}
+
+/* ---------- الخلفية: عناصر متحركة ---------- */
+(function buildBg(){
+  const floats=["☁️","🍃","🌸","🤍","🌿","✨"];
+  const box=$("floats");
+  for(let i=0;i<14;i++){
+    const s=document.createElement("span");
+    s.className="float";
+    s.textContent=floats[i%floats.length];
+    s.style.left=(Math.random()*100)+"%";
+    s.style.fontSize=(14+Math.random()*16)+"px";
+    s.style.animationDuration=(20+Math.random()*18)+"s";
+    s.style.animationDelay=(-Math.random()*35)+"s";
+    box.appendChild(s);
+  }
+  const tw=$("twinkles");
+  for(let i=0;i<18;i++){
+    const t=document.createElement("span");
+    t.className="twinkle";
+    t.textContent="✦";
+    t.style.left=(Math.random()*100)+"%";
+    t.style.top=(Math.random()*100)+"%";
+    t.style.animationDelay=(-Math.random()*3)+"s";
+    tw.appendChild(t);
+  }
+})();
+
+/* ---------- العرض ---------- */
+const C=2*Math.PI*36;
+function renderPerson(){
+  const obj=today[who]||{};
+  const box=$("list"); box.textContent="";
+  let done=0;
+  HABITS.forEach(h=>{
+    const on=!!obj[h.k]; if(on) done++;
+    const b=document.createElement("button");
+    b.className="habit"+(on?" on":"");
+    b.setAttribute("aria-pressed",on);
+    const ic=document.createElement("span"); ic.className="ic"; ic.textContent=h.ic;
+    const lb=document.createElement("span"); lb.className="lb"; lb.textContent=h.t;
+    const ck=document.createElement("span"); ck.className="ck"; ck.textContent=on?"✓":"";
+    b.append(ic,lb,ck);
+    b.onclick=()=>toggle(who,h.k,!on);
+    box.appendChild(b);
+  });
+  const p=done/HABITS.length;
+  $("ring").style.strokeDashoffset=C*(1-p);
+  $("pct").textContent=Math.round(p*100)+"%";
+  $("cnt").textContent=`${done} من ${HABITS.length} ✦`;
+  $("pname").textContent=NAMES[who];
+  $("done").textContent=done===HABITS.length?DONE_MSG[who]:"";
+}
+function renderWords(){
+  const box=$("words"); box.textContent="";
+  if(!words.length){
+    const e=document.createElement("div"); e.className="empty"; e.textContent="لا كلمات لهذا اليوم بعد 🌱";
+    box.appendChild(e); return;
+  }
+  words.forEach(w=>{
+    const d=document.createElement("div"); d.className="word "+(w.who==="n"?"n":"g");
+    const h=document.createElement("b"); h.textContent=w.who==="n"?"🍃 نسيم":"☁️ غيمة";
+    const p=document.createElement("span"); p.textContent=w.text;
+    d.append(h,p); box.appendChild(d);
+  });
+}
+function renderDay(){
+  const d=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate());
+  const label=$("dayLabel"); label.textContent="";
+  if(day===todayKey){
+    const tag=document.createElement("span"); tag.id="todayTag"; tag.textContent="اليوم"; label.appendChild(tag);
+  }
+  label.append(d.toLocaleDateString("ar",{weekday:"long",day:"numeric",month:"long"}));
+}
+function renderAll(){
+  renderDay();
+  renderPerson();
+  renderWords();
+}
+
+/* ---------- السويتش ---------- */
+function setWho(w){
+  if(w===who) return;
+  who=w;
+  document.body.dataset.who=w;
+  const panel=$("panel");
+  // غيمة تدخل من اليمين، نسيم من اليسار
+  panel.classList.toggle("from-left", w==="n");
+  panel.style.animation="none"; void panel.offsetWidth; panel.style.animation="";
+  $("tabG").classList.toggle("act",w==="g");
+  $("tabN").classList.toggle("act",w==="n");
+  renderAll();
+}
+$("tabG").onclick=()=>setWho("g");
+$("tabN").onclick=()=>setWho("n");
+
+/* ---------- الأفعال ---------- */
+function toggle(side,k,val){
+  today[side]={...(today[side]||{}),[k]:val};
+  renderAll();
+  if(fs){
+    fs.collection("days").doc(day).set({[side]:{[k]:val}},{merge:true})
+      .catch(()=>setStatus("تعذّر الحفظ، تحقق من الاتصال"));
+  }else{
+    local.days[day]=today; saveLocal();
+  }
+}
+function shiftDay(n){
+  cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+n);
+  day=fmt(cur);
+  subscribe();
+}
+/* ---------- لطائف اليوم المشتركة ---------- */
+function showLucky(d){
+  $("qDhikr").textContent=d.dhikr||"";
+  $("qAya").textContent=d.aya||"";
+  $("qDua").textContent=d.dua||"";
+}
+function pickLucky(){
+  return {dhikr:pick(DHIKR), aya:pick(AYAT), dua:pick(DUA)};
+}
+// يكتب لطيفة جديدة في قاعدة البيانات فيراها الطرفان
+function shuffleLucky(){
+  const p=pickLucky();
+  if(fs){
+    fs.collection("lucky").doc("current").set(p).catch(()=>setStatus("تعذّر تحديث اللطيفة"));
+  }else{
+    local.lucky=p; saveLocal(); showLucky(p);
+  }
+}
+function initLucky(){
+  if(fs){
+    let tried=false;
+    fs.collection("lucky").doc("current").onSnapshot(s=>{
+      if(s.exists){ showLucky(s.data()); }
+      else if(!tried){ tried=true; shuffleLucky(); }
+    },()=>{});
+  }else{
+    if(!local.lucky){ local.lucky=pickLucky(); saveLocal(); }
+    showLucky(local.lucky);
+  }
+}
+function sendWord(){
+  const v=$("wordIn").value.trim();
+  if(!v) return;
+  const item={day,who,text:v,ts:Date.now()};
+  $("wordIn").value="";
+  if(fs){
+    fs.collection("words").add(item).catch(()=>setStatus("تعذّر إرسال الكلمة"));
+  }else{
+    local.words.push(item); saveLocal();
+    words=local.words.filter(w=>w.day===day).sort((a,b)=>a.ts-b.ts);
+    renderWords();
+  }
+}
+
+/* ---------- الربط ---------- */
+$("prev").onclick=()=>shiftDay(-1);
+$("next").onclick=()=>shiftDay(1);
+$("shuffle").onclick=shuffleLucky;
+$("wordBtn").onclick=sendWord;
+$("wordIn").addEventListener("keydown",e=>{if(e.key==="Enter")sendWord()});
+
+initLucky();
+subscribe();
+</script>
+</body>
+</html>
